@@ -8,7 +8,7 @@ IMAGE_TAG := "latest"
 OUT := $(shell pwd)/_out
 
 # FIXME: Required to set the environment variables below. Remove when fixed.
-ENVTEST_K8S_VERSION=1.35.0
+ENVTEST_K8S_VERSION=1.34.0
 
 HELM_FILES := $(shell find deploy/example-webhook)
 

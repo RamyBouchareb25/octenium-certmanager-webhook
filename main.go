@@ -20,10 +20,6 @@ import (
 const (
 	// octeniumBaseURL is the Octenium DNS API base URL.
 	octeniumBaseURL = "https://api.panel.octenium.com"
-
-	// propagationDelay is the time to wait after presenting a record
-	// to allow DNS propagation.
-	propagationDelay = 60 * time.Second
 )
 
 var GroupName = os.Getenv("GROUP_NAME")
@@ -145,8 +141,9 @@ func (c *octeniumSolver) Present(ch *v1alpha1.ChallengeRequest) error {
 
 	fmt.Printf("octenium: successfully added TXT record %q = %q (line %d)\n", recordName, ch.Key, addResp.APIResponse.Record.Line)
 
+	// ! DO NOT ! wait for propagation because it will timeout the webhook in Kubernetes
 	// Wait for DNS propagation.
-	time.Sleep(propagationDelay)
+	// time.Sleep(propagationDelay)
 
 	return nil
 }
